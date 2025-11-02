@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+.container {
+    max-width: 900px;
+    width: 100%;
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+.intersection-area {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    background-color: #333;
+    border: 15px solid #666;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.road {
+    position: absolute;
+    background-color: #444;
+}
+/* North-South Roads (Vertical) */
+.road-ns {
+    width: 150px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/* East-West Roads (Horizontal) */
+.road-ew {
+    height: 150px;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+/* Intersection box */
+.intersection-box {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #222;
+    z-index: 10;
+    border: 5px dashed white;
+}
+/* Lane Markers */
+.lane-marker {
+    position: absolute;
+    background-color: white;
+}
+/* NS markers */
+.lane-marker.vertical {
+    width: 5px;
+    height: 30px;
+    top: 0;
+}
+/* EW markers */
+.lane-marker.horizontal {
+    width: 30px;
+    height: 5px;
+    left: 0;
+}
+
+/* Stop Lines */
+.stop-line {
+    position: absolute;
+    background-color: white;
+    z-index: 15;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+}
+.stop-line.north { top: 150px; width: 150px; height: 5px; left: 50%; transform: translateX(-50%); }
+.stop-line.south { bottom: 150px; width: 150px; height: 5px; left: 50%; transform: translateX(-50%); }
+.stop-line.east { right: 150px; height: 150px; width: 5px; top: 50%; transform: translateY(-50%); }
+.stop-line.west { left: 150px; height: 150px; width: 5px; top: 50%; transform: translateY(-50%); }
+
+/* Car Styles */
+.car {
+    position: absolute;
+    width: 15px;
+    height: 10px;
+    border-radius: 3px;
+    z-index: 20;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.5s;
+}
+.ambulance {
+    position: absolute;
+    width: 25px; /* Larger */
+    height: 15px;
+    border-radius: 4px;
+    background-color: #FF0000; /* Red for ambulance */
+    z-index: 50;
+    border: 2px solid white;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+    text-align: center;
+    line-height: 12px;
+    font-size: 8px;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+/* Light Styles */
+.traffic-light {
+    position: absolute;
+    width: 15px;
+    height: 40px;
+    background-color: #111;
+    border-radius: 5px;
+    padding: 2px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+.light-bulb {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #333;
+    box-shadow: inset 0 0 3px #000;
+}
+.light-bulb.on-red { background-color: #FF0000; box-shadow: 0 0 10px #FF0000; }
+.light-bulb.on-yellow { background-color: #FFD700; box-shadow: 0 0 10px #FFD700; }
+.light-bulb.on-green { background-color: #00FF00; box-shadow: 0 0 10px #00FF00; }
+/* All Red Override */
+.traffic-light.all-red .light-bulb.red { background-color: #FF0000; box-shadow: 0 0 15px #FF0000; }
+
+
+/* Light Positioning */
+.tl-north { top: 115px; left: calc(50% + 80px); }
+.tl-south { bottom: 115px; right: calc(50% + 80px); transform: rotate(180deg); }
+.tl-east { right: 115px; top: calc(50% + 80px); transform: rotate(-90deg); }
+.tl-west { left: 115px; bottom: calc(50% + 80px); transform: rotate(90deg); }
+
+.log-box {
+    height: 150px;
+    overflow-y: scroll;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #eee;
+    margin-top: 15px;
+    border-radius: 6px;
+}
+.log-entry {
+    font-size: 0.8rem;
+    line-height: 1.2;
+    color: #333;
+}
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    display: inline-block;
+    margin-right: 10px;
+}

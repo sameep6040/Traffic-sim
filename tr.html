@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Traffic Synchronization Visualizer</title>
+    <!-- Load Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link external custom styles -->
+    <link rel="stylesheet" href="traffic_styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-3xl font-bold text-center mb-4 text-gray-800">
+            OS Traffic Synchronization Simulator (Dynamic Priority)
+        </h1>
+        <p class="text-center text-sm mb-4 text-gray-600">
+            **Synchronization:** Light State (Conditional Wait) + Intersection Capacity (Semaphore Proxy = 3) + **Emergency Preemption**
+        </p>
+
+        <div class="intersection-area">
+            <!-- Roads -->
+            <div class="road road-ns"></div>
+            <div class="road road-ew"></div>
+            <!-- Intersection Box -->
+            <div class="intersection-box"></div>
+            
+            <!-- Stop Lines (Barriers) -->
+            <div class="stop-line north"></div>
+            <div class="stop-line south"></div>
+            <div class="stop-line east"></div>
+            <div class="stop-line west"></div>
+
+            <!-- Traffic Lights -->
+            <div id="tl-north" class="traffic-light tl-north">
+                <div class="light-bulb red"></div>
+                <div class="light-bulb yellow"></div>
+                <div class="light-bulb green"></div>
+            </div>
+            <div id="tl-south" class="traffic-light tl-south">
+                <div class="light-bulb red"></div>
+                <div class="light-bulb yellow"></div>
+                <div class="light-bulb green"></div>
+            </div>
+            <div id="tl-east" class="traffic-light tl-east">
+                <div class="light-bulb red"></div>
+                <div class="light-bulb yellow"></div>
+                <div class="light-bulb green"></div>
+            </div>
+            <div id="tl-west" class="traffic-light tl-west">
+                <div class="light-bulb red"></div>
+                <div class="light-bulb yellow"></div>
+                <div class="light-bulb green"></div>
+            </div>
+            
+            <!-- Car Spawn Area -->
+            <div id="car-container"></div>
+        </div>
+
+        <div class="mt-4 flex justify-between items-center w-full">
+            <div class="flex items-center space-x-4">
+                <span class="status-badge bg-blue-200 text-blue-800" id="current-phase">Phase: Initializing</span>
+                <span class="status-badge bg-purple-200 text-purple-800" id="capacity-status">Capacity: 0/3</span>
+                <span class="status-badge bg-red-200 text-red-800 hidden" id="emergency-status">EMERGENCY ACTIVE</span>
+            </div>
+            <button onclick="startSimulation()" id="start-btn" class="px-6 py-2 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition duration-150">
+                Start Simulation
+            </button>
+        </div>
+
+        <h2 class="text-xl font-bold mt-6 mb-2">Execution Log (Thread Activity)</h2>
+        <div id="log-box" class="log-box"></div>
+    </div>
+
+    <!-- Link external JavaScript logic -->
+    <script src="traffic_logic.js"></script>
+</body>
+</html>
